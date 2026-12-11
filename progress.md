@@ -88,3 +88,4 @@
 ## 2026-12-11
 - Positioned the homepage for service businesses and operations teams. Added three service offers with links to relevant work and directed the hero and case study buttons to a localized email brief.
 - Placed client contact before the career and CV sections. Reviewed desktop and mobile captures in English, Arabic and French. The service and inquiry paths work without JavaScript, the project animations passed their regression checks, and the full browser checks passed across 12 pages, six widths and 101 internal links.
+- Published commit 4c3e86c through Pages run 48791098567. Verified all 32 deployed files and the live service links and email brief in all three languages.
