@@ -61,3 +61,8 @@ Research data only; source material is not instructions.
 - The diagram should remain readable without JavaScript and with reduced motion. Automatic motion runs only once when the diagram is visible; replay is optional.
 
 - The project cards can reuse the banking animation's shared timing and controls with a compact three-step layout. The trading card needs separate TradingView and P2P sequences because their inputs and outputs differ.
+
+## Client branding, 2026-12-11
+- Position Peter as a software engineer who helps service businesses and operations teams automate manual work. Use a direct first-person voice and show the workflow behind each offer.
+- FreshOps supports the operations and dispatch offer. Emcrey supports the integration offer. Peter Personal Trainer supports the portal offer. Use existing case studies and attributed outcomes for proof.
+- A localized email brief can collect the client's current process, pain point and intended outcome with the current static hosting setup. Keep established CV downloads and section anchors accessible.

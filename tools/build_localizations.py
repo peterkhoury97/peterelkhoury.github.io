@@ -9,6 +9,7 @@ from pathlib import Path
 import json
 import posixpath
 import re
+from urllib.parse import parse_qsl, quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://peterkhoury97.github.io/peterelkhoury.github.io/'
@@ -103,6 +104,16 @@ class LocalizedPage(HTMLParser):
                 pairs[key] = self.translate(value)
             if key in ('href','src') and value.startswith(('assets/','../assets/','styles.css','../styles.css','script.js','../script.js','language.js','../language.js')):
                 pairs[key] = '../' + value
+            if key == 'href' and value.startswith('mailto:') and '?' in value:
+                address, query = value.split('?', 1)
+                fields = parse_qsl(query, keep_blank_values=True)
+                if any(field == 'body' for field, _ in fields):
+                    localized = [
+                        (field, '\r\n'.join(self.translate(line) for line in text.split('\r\n'))
+                         if field in ('subject', 'body') else text)
+                        for field, text in fields
+                    ]
+                    pairs[key] = address + '?' + urlencode(localized, quote_via=quote)
             if (tag == 'link' and pairs.get('rel') == 'canonical' and key == 'href') or (tag == 'meta' and pairs.get('property') == 'og:url' and key == 'content'):
                 pairs[key] = value.replace(BASE, BASE + self.locale + '/', 1)
         if self.locale == 'ar':
@@ -149,7 +160,7 @@ def build():
     for prefix in ('','ar/','fr/'):
         for source in sources:
             route = '' if source.as_posix() == 'index.html' else source.as_posix()
-            sitemap += f'  <url><loc>{BASE}{prefix}{route}</loc><lastmod>2026-11-08</lastmod></url>\n'
+            sitemap += f'  <url><loc>{BASE}{prefix}{route}</loc><lastmod>2026-12-11</lastmod></url>\n'
     (ROOT/'sitemap.xml').write_text(sitemap + '</urlset>\n', encoding='utf-8')
 
 if __name__ == '__main__': build()
